@@ -1,25 +1,55 @@
 
-// Variables
-const numero1 = 7;
-const numero2 = 3;
+// Funciones matematicas de la calculadorea
 
-// Suma
-let suma = numero1 + numero2;
-console.log("Suma: " + suma);
+function sumar(nombre1, nombre2) {
+  return nombre1 + nombre2;
+}
 
-// Resta
-let resta = numero1 - numero2;
-console.log("Resta: " + resta);
+function restar(nombre1, nombre2) {
+  return nombre1 - nombre2;
+}
 
-// Multiplicacin
-let multiplicacion = numero1 * numero2;
-console.log("Multiplicación: " + multiplicacion);
+function multiplicar(nombre1, nombre2) {
+  return nombre1 * nombre2;
+}
 
-// Division
-let division = numero1 / numero2;
-console.log("División: " + division);
+function dividir(nombre1, nombre2) {
+  if (nombre2 === 0) {
+    throw new RangeError("No se puede dividir entre cero");
+  }
 
-// Residuo
-let modulo = numero1 % numero2;
-console.log("Módulo: " + modulo);
+  return nombre1 / nombre2;
+}
+
+function modul(nombre1, nombre2) {
+  if (nombre2 === 0) {
+    throw new RangeError("No se puede calcular entre cero");
+  }
+
+  return nombre1 % nombre2;
+}
+
+
+function operar(nombre1, operador, nombre2) {
+  let resultat;
+
+  if (operador === "+") {
+    resultat = sumar(nombre1, nombre2);
+  } else if (operador === "-") {
+    resultat = restar(nombre1, nombre2);
+  } else if (operador === "*") {
+    resultat = multiplicar(nombre1, nombre2);
+  } else if (operador === "/") {
+    resultat = dividir(nombre1, nombre2);
+  } else if (operador === "%") {
+    resultat = modul(nombre1, nombre2);
+  } else {
+    throw new Error("Operador desconocido: " + operador);
+  }
+
+  log("Resultado de la operacion: " + resultat);
+
+  return resultat;
+}
+
 
