@@ -1,6 +1,3 @@
-
-// Funciones matematicas de la calculadorea
-
 function sumar(nombre1, nombre2) {
   return nombre1 + nombre2;
 }
@@ -52,4 +49,20 @@ function operar(nombre1, operador, nombre2) {
   return resultat;
 }
 
+function appendDisplay(valor) {
+    document.getElementById("muestra").value += valor;
+}
 
+function calcular() {
+    const pantalla = document.getElementById("muestra");
+
+    try {
+        pantalla.value = eval(pantalla.value);
+    } catch (error) {
+        pantalla.value = "Error";
+    }
+}
+
+function borrartodo() {
+    document.getElementById("muestra").value = "";
+}
