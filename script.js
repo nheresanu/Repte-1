@@ -101,6 +101,16 @@ function buscarOperador(texto) {
 }
 
 /**
+ * Calcula el porcentaje de un número.
+ * @param {number} nombre1 - Cantidad base.
+ * @param {number} nombre2 - Porcentaje que se quiere calcular.
+ * @returns {number}
+ */
+function porcentaje(nombre1, nombre2) {
+  return (nombre1 * nombre2) / 100;
+}
+
+/**
  * Lee lo que hay en la pantalla, convierte los números y calcula el resultado.
  * @param {string} expresion
  * @returns {number}
@@ -164,19 +174,23 @@ function appendDisplay(valor) {
  * @param {string} expresion
  * @returns {number}
  */
+/**
+ * Evalúa expresiones matemáticas con paréntesis y porcentajes.
+ * @param {string} expresion
+ * @returns {number}
+ */
 function evaluarParentesis(expresion) {
-  const texto = expresion.trim();
+  let texto = expresion.trim();
 
   if (texto === "") {
     throw new Error("Escribe una operación primero");
   }
 
-  // Solo permite números, operadores, puntos y paréntesis
   if (!/^[0-9+\-*/%.()\s]+$/.test(texto)) {
     throw new Error("La expresión contiene caracteres no válidos");
   }
 
-  // Comprueba que los paréntesis estén equilibrados
+  // Comprueba los paréntesis
   let contador = 0;
 
   for (const caracter of texto) {
@@ -193,13 +207,30 @@ function evaluarParentesis(expresion) {
   }
 
   try {
-    const resultado = Function('"use strict"; return (' + texto + ')')();
+    // Convierte los porcentajes relativos a sumas y restas.
+    // Ejemplo: 200+10% pasa a ser 200+(200*10/100)
+    texto = texto.replace(
+      /(\d+(?:\.\d+)?|\([^()]+\))([+-])(\d+(?:\.\d+)?)%/g,
+      "($1$2($1*$3/100))"
+    );
+
+    // Convierte los porcentajes normales.
+    // Ejemplo: 200*10% pasa a ser 200*10/100
+    texto = texto.replace(
+      /(\d+(?:\.\d+)?|\([^()]+\))%/g,
+      "($1/100)"
+    );
+
+    const resultado = Function(
+      '"use strict"; return (' + texto + ')'
+    )();
 
     if (typeof resultado !== "number" || !Number.isFinite(resultado)) {
       throw new Error("Resultado no válido");
     }
 
     return resultado;
+
   } catch (error) {
     if (error instanceof RangeError) throw error;
     throw new Error("Operación matemática no válida");
