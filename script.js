@@ -158,7 +158,53 @@ function appendDisplay(valor) {
 
   pantalla.value += valor;
 }
+/**
+ * Evalúa una expresión matemática con paréntesis.
+ * Comprueba que los caracteres sean válidos.
+ * @param {string} expresion
+ * @returns {number}
+ */
+function evaluarParentesis(expresion) {
+  const texto = expresion.trim();
 
+  if (texto === "") {
+    throw new Error("Escribe una operación primero");
+  }
+
+  // Solo permite números, operadores, puntos y paréntesis
+  if (!/^[0-9+\-*/%.()\s]+$/.test(texto)) {
+    throw new Error("La expresión contiene caracteres no válidos");
+  }
+
+  // Comprueba que los paréntesis estén equilibrados
+  let contador = 0;
+
+  for (const caracter of texto) {
+    if (caracter === "(") contador++;
+    if (caracter === ")") contador--;
+
+    if (contador < 0) {
+      throw new Error("Paréntesis incorrectos");
+    }
+  }
+
+  if (contador !== 0) {
+    throw new Error("Falta cerrar un paréntesis");
+  }
+
+  try {
+    const resultado = Function('"use strict"; return (' + texto + ')')();
+
+    if (typeof resultado !== "number" || !Number.isFinite(resultado)) {
+      throw new Error("Resultado no válido");
+    }
+
+    return resultado;
+  } catch (error) {
+    if (error instanceof RangeError) throw error;
+    throw new Error("Operación matemática no válida");
+  }
+}
 /**
  * Ejecuta el cálculo al pulsar '=' y muestra el resultado o el mensaje de error.
  */
@@ -166,14 +212,13 @@ function calcular() {
   const pantalla = document.getElementById("muestra");
 
   try {
-    const resultado = evaluarPantalla(pantalla.value);
+    const resultado = evaluarParentesis(pantalla.value);
     pantalla.value = resultado;
   } catch (error) {
     console.error(error.message);
     pantalla.value = error.message;
   }
 }
-
 /**
  * Borra toda la pantalla.
  */
@@ -181,3 +226,10 @@ function borrartodo() {
   document.getElementById("muestra").value = "";
   console.log("Pantalla borrada");
 } 
+// Borrar un elemento
+
+function borraruno() {
+    const pantalla = document.getElementById("muestra");
+
+    pantalla.value = pantalla.value.slice(0, -1);
+}
